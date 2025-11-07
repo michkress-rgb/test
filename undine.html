@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HA-Paket 7: Undine Kap. 16–19 + Zeitformen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .student-info {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .student-info input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .section h3 {
+            color: #4a5568;
+            margin: 20px 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .question {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        
+        .option:hover {
+            background: #edf2f7;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .grammar-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .grammar-item label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .bonus-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 3px solid #f39c12;
+        }
+        
+        .bonus-section h2 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+        
+        .bonus-text {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-style: italic;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .btn-preview {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-preview:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-copy {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-copy:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+        }
+        
+        .btn-download {
+            background: #ed8936;
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(237, 137, 54, 0.4);
+        }
+        
+        .btn-print {
+            background: #9f7aea;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #805ad5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(159, 122, 234, 0.4);
+        }
+        
+        #output {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 3px solid #667eea;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        #output.show {
+            display: block;
+        }
+        
+        .alert {
+            padding: 15px;
+            background: #48bb78;
+            color: white;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .alert.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .instructions {
+            background: #e6fffa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #38b2ac;
+        }
+        
+        .instructions h3 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+            color: #2c7a7b;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .button-container, .instructions, .student-info {
+                display: none;
+            }
+            
+            #output {
+                border: none;
+                display: block !important;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HA-Paket 7: Undine Kap. 16–19 + Zeitformen</h1>
+        <p class="subtitle">Stufe 3 – Fortgeschrittene Zeitformen und literarische Analyse</p>
+        
+        <div class="instructions">
+            <h3>📚 Anleitung:</h3>
+            <ul>
+                <li>Fülle alle Felder sorgfältig aus</li>
+                <li>Klicke auf "Vorschau generieren", um deine Antworten zu sehen</li>
+                <li>Nutze "Kopieren", "Herunterladen" oder "Drucken" für die Abgabe</li>
+                <li>Abgabe: Nächsten Montag auf Toddle oder per E-Mail</li>
+            </ul>
+        </div>
+        
+        <div class="student-info">
+            <h3>Schülerinformationen</h3>
+            <input type="text" id="studentName" placeholder="Name" required>
+            <input type="text" id="studentClass" placeholder="Klasse" required>
+            <input type="date" id="submissionDate">
+        </div>
+        
+        <!-- TEIL A: LEKTÜRE UND ANALYSE -->
+        <div class="section">
+            <h2>Teil A – Lektüre und Analyse</h2>
+            
+            <h3>1. Leseauftrag</h3>
+            <div class="question">
+                <label>
+                    <input type="checkbox" id="readingConfirm">
+                    Ich bestätige, dass ich Undine Kapitel 16–19 vollständig gelesen habe.
+                </label>
+            </div>
+            
+            <h3>2. Inhaltsangabe: Multiple-Choice Fragen (1–20)</h3>
+            
+            <div class="question">
+                <div class="question-text">1. Warum verlässt Undine am Ende das Schloss?</div>
+                <div class="option"><input type="radio" name="q1" value="A"> A) Weil sie vom Vater gerufen wird</div>
+                <div class="option"><input type="radio" name="q1" value="B"> B) Weil sie Huldbrand retten will</div>
+                <div class="option"><input type="radio" name="q1" value="C"> C) Weil sie den Treuebruch nicht erträgt</div>
+                <div class="option"><input type="radio" name="q1" value="D"> D) Weil sie einen neuen Ritter liebt</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. Wie reagiert Huldbrand, als Undine verschwindet?</div>
+                <div class="option"><input type="radio" name="q2" value="A"> A) Er empfindet Erleichterung</div>
+                <div class="option"><input type="radio" name="q2" value="B"> B) Er trauert und fühlt sich schuldig</div>
+                <div class="option"><input type="radio" name="q2" value="C"> C) Er reist sofort zu Bertalda</div>
+                <div class="option"><input type="radio" name="q2" value="D"> D) Er sucht Trost bei Undines Vater</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. Welche Bedeutung hat das Wasser im Schlusskapitel?</div>
+                <div class="option"><input type="radio" name="q3" value="A"> A) Es steht für Reinheit und Vergessen</div>
+                <div class="option"><input type="radio" name="q3" value="B"> B) Es symbolisiert Undines Macht und Rache</div>
+                <div class="option"><input type="radio" name="q3" value="C"> C) Es ist nur eine Kulisse ohne Bedeutung</div>
+                <div class="option"><input type="radio" name="q3" value="D"> D) Es zeigt den Übergang zwischen Leben und Tod</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. Warum kann Undine Huldbrand nicht einfach vergeben?</div>
+                <div class="option"><input type="radio" name="q4" value="A"> A) Weil sie menschliche Gefühle verloren hat</div>
+                <div class="option"><input type="radio" name="q4" value="B"> B) Weil das Naturgesetz der Wassergeister das verbietet</div>
+                <div class="option"><input type="radio" name="q4" value="C"> C) Weil sie ihn nie geliebt hat</div>
+                <div class="option"><input type="radio" name="q4" value="D"> D) Weil Bertalda sie verflucht</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">5. Wie stirbt Huldbrand?</div>
+                <div class="option"><input type="radio" name="q5" value="A"> A) Er ertrinkt im Brunnen</div>
+                <div class="option"><input type="radio" name="q5" value="B"> B) Er wird im Traum von Undine umarmt und erstickt</div>
+                <div class="option"><input type="radio" name="q5" value="C"> C) Er fällt vom Pferd</div>
+                <div class="option"><input type="radio" name="q5" value="D"> D) Er tötet sich selbst aus Reue</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">6. Was geschieht nach Huldbrands Tod mit Undine?</div>
+                <div class="option"><input type="radio" name="q6" value="A"> A) Sie verschwindet spurlos im Wasser</div>
+                <div class="option"><input type="radio" name="q6" value="B"> B) Sie verwandelt sich in einen Menschen</div>
+                <div class="option"><input type="radio" name="q6" value="C"> C) Sie bleibt als Geist am Grab</div>
+                <div class="option"><input type="radio" name="q6" value="D"> D) Sie folgt ihm schweigend in die Tiefe</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">7. Welches Motiv dominiert das Ende?</div>
+                <div class="option"><input type="radio" name="q7" value="A"> A) Rettung durch Liebe</div>
+                <div class="option"><input type="radio" name="q7" value="B"> B) Gerechtigkeit durch Tod</div>
+                <div class="option"><input type="radio" name="q7" value="C"> C) Erlösung durch Reue</div>
+                <div class="option"><input type="radio" name="q7" value="D"> D) Rache und Zerstörung</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">8. Was symbolisiert der Brunnen im Schloss?</div>
+                <div class="option"><input type="radio" name="q8" value="A"> A) Gefahr und Grenze zur Wasserwelt</div>
+                <div class="option"><input type="radio" name="q8" value="B"> B) Ein Geschenk Undines</div>
+                <div class="option"><input type="radio" name="q8" value="C"> C) Ein Zugang zum Himmel</div>
+                <div class="option"><input type="radio" name="q8" value="D"> D) Ein Zeichen königlicher Macht</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">9. Wie wird Bertalda am Ende dargestellt?</div>
+                <div class="option"><input type="radio" name="q9" value="A"> A) Als unschuldig und unwissend</div>
+                <div class="option"><input type="radio" name="q9" value="B"> B) Als eifersüchtig, aber geläutert</div>
+                <div class="option"><input type="radio" name="q9" value="C"> C) Als böse Intrigantin</div>
+                <div class="option"><input type="radio" name="q9" value="D"> D) Als Nebenfigur ohne Einfluss</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">10. Was lehrt die Erzählung moralisch?</div>
+                <div class="option"><input type="radio" name="q10" value="A"> A) Dass Liebe stärker ist als Natur</div>
+                <div class="option"><input type="radio" name="q10" value="B"> B) Dass Treue und Verantwortung über Leidenschaft stehen</div>
+                <div class="option"><input type="radio" name="q10" value="C"> C) Dass Menschen Geister fürchten sollten</div>
+                <div class="option"><input type="radio" name="q10" value="D"> D) Dass Reichtum kein Glück bringt</div>
+            </div>
+            
+            <h3>Sprachliche und grammatische Vertiefung</h3>
+            
+            <div class="question">
+                <div class="question-text">11. In welchem Tempus steht der Satz „Undine hatte ihn gewarnt"?</div>
+                <div class="option"><input type="radio" name="q11" value="A"> A) Perfekt</div>
+                <div class="option"><input type="radio" name="q11" value="B"> B) Plusquamperfekt</div>
+                <div class="option"><input type="radio" name="q11" value="C"> C) Präteritum</div>
+                <div class="option"><input type="radio" name="q11" value="D"> D) Futur I</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">12. Welche Form ist korrekt im Konjunktiv II Vergangenheit?</div>
+                <div class="option"><input type="radio" name="q12" value="A"> A) Wenn sie ihn versteht</div>
+                <div class="option"><input type="radio" name="q12" value="B"> B) Wenn sie ihn verstehen würde</div>
+                <div class="option"><input type="radio" name="q12" value="C"> C) Wenn sie ihn verstanden hätte</div>
+                <div class="option"><input type="radio" name="q12" value="D"> D) Wenn sie ihn hätte verstehen</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">13. Welche Aussage benutzt Futur II?</div>
+                <div class="option"><input type="radio" name="q13" value="A"> A) „Sie wird ihn geliebt haben."</div>
+                <div class="option"><input type="radio" name="q13" value="B"> B) „Sie wird ihn lieben."</div>
+                <div class="option"><input type="radio" name="q13" value="C"> C) „Sie hat ihn geliebt."</div>
+                <div class="option"><input type="radio" name="q13" value="D"> D) „Sie liebte ihn."</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">14. Welcher Satz verwendet den Konjunktiv I richtig?</div>
+                <div class="option"><input type="radio" name="q14" value="A"> A) Er sagt, sie liebe ihn noch.</div>
+                <div class="option"><input type="radio" name="q14" value="B"> B) Er sagt, sie liebt ihn noch.</div>
+                <div class="option"><input type="radio" name="q14" value="C"> C) Er sagt, sie hat ihn geliebt.</div>
+                <div class="option"><input type="radio" name="q14" value="D"> D) Er sagt, sie würde ihn lieben.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">15. Welche Zeitform passt zum literarischen Erzählen im Deutschen?</div>
+                <div class="option"><input type="radio" name="q15" value="A"> A) Perfekt</div>
+                <div class="option"><input type="radio" name="q15" value="B"> B) Plusquamperfekt</div>
+                <div class="option"><input type="radio" name="q15" value="C"> C) Präteritum</div>
+                <div class="option"><input type="radio" name="q15" value="D"> D) Futur I</div>
+            </div>
+            
+            <h3>Interpretation & Vergleich</h3>
+            
+            <div class="question">
+                <div class="question-text">16. Worin unterscheidet sich Undine von einem typischen Märchen?</div>
+                <div class="option"><input type="radio" name="q16" value="A"> A) Es endet glücklich</div>
+                <div class="option"><input type="radio" name="q16" value="B"> B) Es enthält psychologische Tiefe und Tragik</div>
+                <div class="option"><input type="radio" name="q16" value="C"> C) Es spielt in der Gegenwart</div>
+                <div class="option"><input type="radio" name="q16" value="D"> D) Es verzichtet auf Magie</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">17. Welche Eigenschaft beschreibt Undine am Ende am besten?</div>
+                <div class="option"><input type="radio" name="q17" value="A"> A) Rachsüchtig</div>
+                <div class="option"><input type="radio" name="q17" value="B"> B) Rein und mitleidig</div>
+                <div class="option"><input type="radio" name="q17" value="C"> C) Berechnend</div>
+                <div class="option"><input type="radio" name="q17" value="D"> D) Gleichgültig</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">18. Wie beeinflusst das Wasser Undines Identität?</div>
+                <div class="option"><input type="radio" name="q18" value="A"> A) Es löscht ihre Gefühle</div>
+                <div class="option"><input type="radio" name="q18" value="B"> B) Es verbindet sie mit zwei Welten – Mensch und Natur</div>
+                <div class="option"><input type="radio" name="q18" value="C"> C) Es zerstört ihre Seele</div>
+                <div class="option"><input type="radio" name="q18" value="D"> D) Es macht sie unsterblich</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">19. Welche Parallele lässt sich zu Die Bergwerke zu Falun ziehen?</div>
+                <div class="option"><input type="radio" name="q19" value="A"> A) Beide enden mit einem Happy End</div>
+                <div class="option"><input type="radio" name="q19" value="B"> B) In beiden Geschichten führt die Sehnsucht in den Tod</div>
+                <div class="option"><input type="radio" name="q19" value="C"> C) Beide Helden finden Reichtum</div>
+                <div class="option"><input type="radio" name="q19" value="D"> D) Beide sind Komödien</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">20. Welche Aussage fasst das zentrale Thema am besten zusammen?</div>
+                <div class="option"><input type="radio" name="q20" value="A"> A) Die Natur besiegt den Menschen.</div>
+                <div class="option"><input type="radio" name="q20" value="B"> B) Liebe erfordert Opfer und Demut.</div>
+                <div class="option"><input type="radio" name="q20" value="C"> C) Magie ist gefährlich.</div>
+                <div class="option"><input type="radio" name="q20" value="D"> D) Schicksal lässt sich vermeiden.</div>
+            </div>
+            
+            <h3>3. Analysefragen</h3>
+            
+            <div class="grammar-item">
+                <label>a) Welche Märchenmotive kehren im Schlusskapitel wieder?</label>
+                <textarea id="analysis1" rows="4"></textarea>
+            </div>
+            
+            <div class="grammar-item">
+                <label>b) Welche Rolle spielt das Wasser als Symbol?</label>
+                <textarea id="analysis2" rows="4"></textarea>
+            </div>
+            
+            <div class="grammar-item">
+                <label>c) Warum endet die Geschichte tragisch, und welche moralische Deutung lässt sich daraus ableiten?</label>
+                <textarea id="analysis3" rows="4"></textarea>
+            </div>
+            
+            <div class="grammar-item">
+                <label>d) Vergleiche kurz mit „Die Bergwerke zu Falun" (Thema: Mensch und Natur / Liebe und Tod)</label>
+                <textarea id="analysis4" rows="4"></textarea>
+            </div>
+        </div>
+        
+        <!-- TEIL B: GRAMMATIK -->
+        <div class="section">
+            <h2>Teil B – Grammatik: Zeitformen auf Oberstufen-Niveau</h2>
+            
+            <h3>1. Transformation</h3>
+            
+            <div class="grammar-item">
+                <label>(a) Undine verlässt das Schloss. → Plusquamperfekt</label>
+                <input type="text" id="trans1" placeholder="Deine Antwort">
+            </div>
+            
+            <div class="grammar-item">
+                <label>(b) Er wusste, dass sie ihn liebt. → Futur II</label>
+                <input type="text" id="trans2" placeholder="Deine Antwort">
+            </div>
+            
+            <div class="grammar-item">
+                <label>(c) Der Ritter sagt: „Ich habe sie nie gesehen." → Konjunktiv I (indirekte Rede)</label>
+                <input type="text" id="trans3" placeholder="Deine Antwort">
+            </div>
+            
+            <div class="grammar-item">
+                <label>(d) Wenn er ihr treu gewesen wäre, … → Konjunktiv II Vergangenheit (vollständiger Satz)</label>
+                <input type="text" id="trans4" placeholder="Deine Antwort">
+            </div>
+            
+            <div class="grammar-item">
+                <label>(e) Sie wird an den Fluss zurückkehren. → Perfekt</label>
+                <input type="text" id="trans5" placeholder="Deine Antwort">
+            </div>
+            
+            <h3>2. Satzproduktion</h3>
+            <p style="margin-bottom: 15px; color: #4a5568;">Verfasse zu jeder Zeitform zwei eigene Sätze im Undine-Kontext:</p>
+            
+            <div class="grammar-item">
+                <label>Perfekt – Satz 1</label>
+                <input type="text" id="perfekt1" placeholder="z.B. Sie hat ihn verflucht.">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Perfekt – Satz 2</label>
+                <input type="text" id="perfekt2">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Präteritum – Satz 1</label>
+                <input type="text" id="praeteritum1" placeholder="z.B. Der Ritter ritt davon.">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Präteritum – Satz 2</label>
+                <input type="text" id="praeteritum2">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Plusquamperfekt – Satz 1</label>
+                <input type="text" id="plusquam1" placeholder="z.B. Sie hatte ihn gewarnt.">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Plusquamperfekt – Satz 2</label>
+                <input type="text" id="plusquam2">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Futur I / II – Satz 1</label>
+                <input type="text" id="futur1" placeholder="z.B. Er wird niemals Ruhe finden haben.">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Futur I / II – Satz 2</label>
+                <input type="text" id="futur2">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Konjunktiv II – Satz 1</label>
+                <input type="text" id="konjunktiv1" placeholder="z.B. Wenn er sie verstanden hätte …">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Konjunktiv II – Satz 2</label>
+                <input type="text" id="konjunktiv2">
+            </div>
+            
+            <h3>3. Fehleranalyse (Selbsttest)</h3>
+            <div class="grammar-item">
+                <label>Unterstreiche in deinem letzten Aufsatz fünf Verben und prüfe: korrekte Zeitform? Passend zur Textsorte? Tempuswechsel logisch? (Notiere deine Überlegungen hier)</label>
+                <textarea id="errorAnalysis" rows="5"></textarea>
+            </div>
+        </div>
+        
+        <!-- TEIL C: ESSAY -->
+        <div class="section">
+            <h2>Teil C – Mini-Schreibaufgabe (Essay-Vorbereitung)</h2>
+            <p style="margin-bottom: 20px; color: #4a5568; line-height: 1.8;">
+                <strong>Aufgabe (nach Cambridge IGCSE 0505 Standard):</strong><br>
+                Vergleiche den Schluss von Undine mit einem modernen Märchen oder Film, der ein ähnliches Thema behandelt (z.B. „Die kleine Meerjungfrau" / „Shape of Water").<br>
+                Erkläre, wie Liebe und Opfer dargestellt werden.<br>
+                <strong>Anforderungen:</strong> ca. 150 Wörter, mindestens drei verschiedene Zeitformen und zwei Konjunktive.
+            </p>
+            
+            <div class="grammar-item">
+                <label>Dein Essay (ca. 150 Wörter)</label>
+                <textarea id="essay" rows="12" placeholder="Beginne hier mit deinem Vergleich..."></textarea>
+                <div style="margin-top: 10px; color: #718096; font-size: 13px;">
+                    Wortanzahl: <span id="wordCount">0</span> Wörter
+                </div>
+            </div>
+            
+            <h3>Selbstbewertung</h3>
+            <div class="grammar-item">
+                <label>Inhalt (0–5 Punkte) – Klarer Vergleich, Bezug auf Thema</label>
+                <input type="number" id="score1" min="0" max="5" placeholder="Punkte">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Struktur (0–5 Punkte) – Einleitung / Hauptgedanke / Schluss</label>
+                <input type="number" id="score2" min="0" max="5" placeholder="Punkte">
+            </div>
+            
+            <div class="grammar-item">
+                <label>Sprache (0–5 Punkte) – Zeitformen, Satzbau, Wortwahl</label>
+                <input type="number" id="score3" min="0" max="5" placeholder="Punkte">
+            </div>
+            
+            <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                <strong>Gesamtpunktzahl: <span id="totalScore">0</span> / 15</strong>
+            </div>
+        </div>
+        
+        <!-- BONUS: DIE BERGWERKE ZU FALUN -->
+        <div class="bonus-section">
+            <h2>🎁 Bonus: Vorschau auf unsere nächste Lektüre</h2>
+            <h3 style="color: #c0392b; margin-bottom: 15px;">Die Bergwerke zu Falun von E.T.A. Hoffmann</h3>
+            <div class="bonus-text">
+                <p style="margin-bottom: 15px;">
+                    <strong>Auszug aus dem Anfang:</strong>
+                </p>
+                <p style="margin-bottom: 12px;">
+                    „Am hellen Johannistag sah es gar zu freudig aus in Göteborg. Die kurze Nacht hatte der Sonne kaum Zeit gelassen, einen Blick zu tun in das Meer, in dem sie unterging; schon strahlte sie wieder am morgenroten Himmel. Die fröhlichen Schiffe im Hafen flaggten mit ihren bunten Wimpeln, und von den hohen Segelstangen der großen Ostindienfahrer wehten die Flaggen aller christlichen Reiche. Der glitzernde Strom war bedeckt mit kleinen Booten, worin die festlich gekleideten Menschen hin und her schwammen, die Musik der Instrumente schallte weit über das Wasser..."
+                </p>
+                <p style="margin-bottom: 12px;">
+                    „Ein junger Seemann von hübschem freundlichen Ansehn stand nachdenkend an einen Mastbaum gelehnt, als wäre er nicht Teil des fröhlichen Gewühls. Ein alter Steuermann klopfte ihm auf die Schulter: 'Ei, Elis Fröbom, bist du etwa krank, oder schmerzt dich etwas?' Der Jüngling blickte ihn traurig an: 'Ach, lieber Herr, heute vor einem Jahre starb meine Mutter...'"
+                </p>
+                <p style="color: #7f8c8d; font-size: 14px; margin-top: 15px;">
+                    <em>Themen: Sehnsucht nach dem Unerreichbaren, die Verlockung der Tiefe, Liebe zwischen den Welten, die Macht der Natur</em>
+                </p>
+            </div>
+        </div>
+        
+        <!-- BUTTONS -->
+        <div class="button-container">
+            <button class="btn-preview" onclick="generateOutput()">📄 Vorschau generieren</button>
+            <button class="btn-copy" onclick="copyToClipboard()">📋 Kopieren</button>
+            <button class="btn-download" onclick="downloadOutput()">💾 Herunterladen (.txt)</button>
+            <button class="btn-print" onclick="window.print()">🖨️ Drucken</button>
+        </div>
+        
+        <div id="alert" class="alert"></div>
+        <div id="output"></div>
+    </div>
+    
+    <script>
+        // Word count for essay
+        document.getElementById('essay').addEventListener('input', function() {
+            const text = this.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = words;
+        });
+        
+        // Auto-calculate total score
+        function updateTotalScore() {
+            const score1 = parseInt(document.getElementById('score1').value) || 0;
+            const score2 = parseInt(document.getElementById('score2').value) || 0;
+            const score3 = parseInt(document.getElementById('score3').value) || 0;
+            document.getElementById('totalScore').textContent = score1 + score2 + score3;
+        }
+        
+        document.getElementById('score1').addEventListener('input', updateTotalScore);
+        document.getElementById('score2').addEventListener('input', updateTotalScore);
+        document.getElementById('score3').addEventListener('input', updateTotalScore);
+        
+        function getSelectedAnswer(questionName) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            return selected ? selected.value : '(keine Antwort)';
+        }
+        
+        function generateOutput() {
+            const name = document.getElementById('studentName').value || '(Name fehlt)';
+            const className = document.getElementById('studentClass').value || '(Klasse fehlt)';
+            const date = document.getElementById('submissionDate').value || new Date().toISOString().split('T')[0];
+            const readingConfirm = document.getElementById('readingConfirm').checked ? '✓ Ja' : '✗ Nein';
+            
+            let output = `═══════════════════════════════════════════════════════════════
+HA-PAKET 7: UNDINE KAP. 16–19 + ZEITFORMEN (STUFE 3)
+═══════════════════════════════════════════════════════════════
+
+Schüler/in: ${name}
+Klasse: ${className}
+Abgabedatum: ${date}
+
+═══════════════════════════════════════════════════════════════
+TEIL A – LEKTÜRE UND ANALYSE
+═══════════════════════════════════════════════════════════════
+
+1. LESEAUFTRAG
+Undine Kapitel 16–19 vollständig gelesen: ${readingConfirm}
+
+2. INHALTSANGABE: MULTIPLE-CHOICE FRAGEN
+
+Frage 1: ${getSelectedAnswer('q1')}
+Frage 2: ${getSelectedAnswer('q2')}
+Frage 3: ${getSelectedAnswer('q3')}
+Frage 4: ${getSelectedAnswer('q4')}
+Frage 5: ${getSelectedAnswer('q5')}
+Frage 6: ${getSelectedAnswer('q6')}
+Frage 7: ${getSelectedAnswer('q7')}
+Frage 8: ${getSelectedAnswer('q8')}
+Frage 9: ${getSelectedAnswer('q9')}
+Frage 10: ${getSelectedAnswer('q10')}
+
+SPRACHLICHE UND GRAMMATISCHE VERTIEFUNG
+
+Frage 11: ${getSelectedAnswer('q11')}
+Frage 12: ${getSelectedAnswer('q12')}
+Frage 13: ${getSelectedAnswer('q13')}
+Frage 14: ${getSelectedAnswer('q14')}
+Frage 15: ${getSelectedAnswer('q15')}
+
+INTERPRETATION & VERGLEICH
+
+Frage 16: ${getSelectedAnswer('q16')}
+Frage 17: ${getSelectedAnswer('q17')}
+Frage 18: ${getSelectedAnswer('q18')}
+Frage 19: ${getSelectedAnswer('q19')}
+Frage 20: ${getSelectedAnswer('q20')}
+
+3. ANALYSEFRAGEN
+
+a) Welche Märchenmotive kehren im Schlusskapitel wieder?
+${document.getElementById('analysis1').value || '(keine Antwort)'}
+
+b) Welche Rolle spielt das Wasser als Symbol?
+${document.getElementById('analysis2').value || '(keine Antwort)'}
+
+c) Warum endet die Geschichte tragisch, und welche moralische Deutung lässt sich daraus ableiten?
+${document.getElementById('analysis3').value || '(keine Antwort)'}
+
+d) Vergleiche kurz mit „Die Bergwerke zu Falun"
+${document.getElementById('analysis4').value || '(keine Antwort)'}
+
+═══════════════════════════════════════════════════════════════
+TEIL B – GRAMMATIK: ZEITFORMEN AUF OBERSTUFEN-NIVEAU
+═══════════════════════════════════════════════════════════════
+
+1. TRANSFORMATION
+
+(a) Undine verlässt das Schloss. → Plusquamperfekt
+${document.getElementById('trans1').value || '(keine Antwort)'}
+
+(b) Er wusste, dass sie ihn liebt. → Futur II
+${document.getElementById('trans2').value || '(keine Antwort)'}
+
+(c) Der Ritter sagt: „Ich habe sie nie gesehen." → Konjunktiv I
+${document.getElementById('trans3').value || '(keine Antwort)'}
+
+(d) Wenn er ihr treu gewesen wäre, … → Konjunktiv II Vergangenheit
+${document.getElementById('trans4').value || '(keine Antwort)'}
+
+(e) Sie wird an den Fluss zurückkehren. → Perfekt
+${document.getElementById('trans5').value || '(keine Antwort)'}
+
+2. SATZPRODUKTION
+
+PERFEKT
+Satz 1: ${document.getElementById('perfekt1').value || '(keine Antwort)'}
+Satz 2: ${document.getElementById('perfekt2').value || '(keine Antwort)'}
+
+PRÄTERITUM
+Satz 1: ${document.getElementById('praeteritum1').value || '(keine Antwort)'}
+Satz 2: ${document.getElementById('praeteritum2').value || '(keine Antwort)'}
+
+PLUSQUAMPERFEKT
+Satz 1: ${document.getElementById('plusquam1').value || '(keine Antwort)'}
+Satz 2: ${document.getElementById('plusquam2').value || '(keine Antwort)'}
+
+FUTUR I / II
+Satz 1: ${document.getElementById('futur1').value || '(keine Antwort)'}
+Satz 2: ${document.getElementById('futur2').value || '(keine Antwort)'}
+
+KONJUNKTIV II
+Satz 1: ${document.getElementById('konjunktiv1').value || '(keine Antwort)'}
+Satz 2: ${document.getElementById('konjunktiv2').value || '(keine Antwort)'}
+
+3. FEHLERANALYSE (SELBSTTEST)
+${document.getElementById('errorAnalysis').value || '(keine Antwort)'}
+
+═══════════════════════════════════════════════════════════════
+TEIL C – MINI-SCHREIBAUFGABE (ESSAY-VORBEREITUNG)
+═══════════════════════════════════════════════════════════════
+
+ESSAY (ca. 150 Wörter):
+${document.getElementById('essay').value || '(keine Antwort)'}
+
+Wortanzahl: ${document.getElementById('wordCount').textContent} Wörter
+
+SELBSTBEWERTUNG:
+Inhalt: ${document.getElementById('score1').value || '0'} / 5
+Struktur: ${document.getElementById('score2').value || '0'} / 5
+Sprache: ${document.getElementById('score3').value || '0'} / 5
+Gesamt: ${document.getElementById('totalScore').textContent} / 15
+
+═══════════════════════════════════════════════════════════════
+Ende der Hausaufgabe
+Abgabe: Nächsten Montag auf Toddle oder per E-Mail
+═══════════════════════════════════════════════════════════════`;
+            
+            document.getElementById('output').textContent = output;
+            document.getElementById('output').classList.add('show');
+            
+            // Scroll to output
+            document.getElementById('output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function copyToClipboard() {
+            const output = document.getElementById('output').textContent;
+            if (!output || output.trim() === '') {
+                showAlert('⚠️ Bitte erst "Vorschau generieren" klicken!', 'warning');
+                return;
+            }
+            
+            navigator.clipboard.writeText(output).then(() => {
+                showAlert('✓ Erfolgreich in die Zwischenablage kopiert!', 'success');
+            }).catch(err => {
+                showAlert('❌ Fehler beim Kopieren', 'error');
+            });
+        }
+        
+        function downloadOutput() {
+            const output = document.getElementById('output').textContent;
+            if (!output || output.trim() === '') {
+                showAlert('⚠️ Bitte erst "Vorschau generieren" klicken!', 'warning');
+                return;
+            }
+            
+            const name = document.getElementById('studentName').value || 'Schueler';
+            const filename = `HA-Paket-7_${name.replace(/\s+/g, '_')}_Undine.txt`;
+            
+            const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            
+            showAlert('✓ Datei wird heruntergeladen!', 'success');
+        }
+        
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.style.background = type === 'success' ? '#48bb78' : type === 'warning' ? '#ed8936' : '#f56565';
+            alert.classList.add('show');
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
